@@ -181,6 +181,8 @@ public class ReceitaService : IReceitaService
             Dificuldade = r.Dificuldade,
             DuracaoMinutos = r.DuracaoMinutos,
             Validada = r.Validada,
+            AutorId = r.AutorId,
+            Autor = r.Autor?.Nome ?? string.Empty,
             Ingredientes = r.Ingredientes.Select(ri => new ReceitaIngredienteDto
             {
                 IngredienteId = ri.IngredienteId,

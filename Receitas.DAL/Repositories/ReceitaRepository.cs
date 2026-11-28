@@ -16,6 +16,7 @@ public class ReceitaRepository : IReceitaRepository
     {
         return await _db.Receitas
             .Include(r => r.Categoria)
+            .Include(r => r.Autor)
             .Include(r => r.Ingredientes)
                 .ThenInclude(ri => ri.Ingrediente)
             .ToListAsync();
@@ -25,6 +26,7 @@ public class ReceitaRepository : IReceitaRepository
     {
         return await _db.Receitas
             .Include(r => r.Categoria)
+            .Include(r => r.Autor)
             .Include(r => r.Ingredientes)
                 .ThenInclude(ri => ri.Ingrediente)
             .FirstOrDefaultAsync(r => r.Id == id);
@@ -69,6 +71,7 @@ public class ReceitaRepository : IReceitaRepository
         await _db.SaveChangesAsync();
         return true;
     }
+
     public async Task<bool> DefinirValidacaoAsync(int id, bool validada)
     {
         var receita = await _db.Receitas.FindAsync(id);
@@ -82,6 +85,7 @@ public class ReceitaRepository : IReceitaRepository
         await _db.SaveChangesAsync();
         return true;
     }
+
     public async Task<bool> ApagarAsync(int id)
     {
         var receita = await _db.Receitas.FindAsync(id);

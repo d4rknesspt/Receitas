@@ -87,6 +87,7 @@ public class AuthService : IAuthService
 
         return new AuthRespostaDto
         {
+            Id = utilizador.Id,
             Token = new JwtSecurityTokenHandler().WriteToken(token),
             ExpiraEm = expiraEm,
             Nome = utilizador.Nome,
