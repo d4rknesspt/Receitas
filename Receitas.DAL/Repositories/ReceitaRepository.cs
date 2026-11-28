@@ -17,6 +17,7 @@ public class ReceitaRepository : IReceitaRepository
         return await _db.Receitas
             .Include(r => r.Categoria)
             .Include(r => r.Autor)
+            .Include(r => r.Classificacoes)
             .Include(r => r.Ingredientes)
                 .ThenInclude(ri => ri.Ingrediente)
             .ToListAsync();
@@ -27,6 +28,7 @@ public class ReceitaRepository : IReceitaRepository
         return await _db.Receitas
             .Include(r => r.Categoria)
             .Include(r => r.Autor)
+            .Include(r => r.Classificacoes)
             .Include(r => r.Ingredientes)
                 .ThenInclude(ri => ri.Ingrediente)
             .FirstOrDefaultAsync(r => r.Id == id);
@@ -98,5 +100,27 @@ public class ReceitaRepository : IReceitaRepository
         _db.Receitas.Remove(receita);
         await _db.SaveChangesAsync();
         return true;
+    }
+
+    public async Task GuardarClassificacaoAsync(int receitaId, int utilizadorId, int valor)
+    {
+        var existente = await _db.Classificacoes
+            .FirstOrDefaultAsync(c => c.ReceitaId == receitaId && c.UtilizadorId == utilizadorId);
+
+        if (existente == null)
+        {
+            _db.Classificacoes.Add(new Classificacao
+            {
+                ReceitaId = receitaId,
+                UtilizadorId = utilizadorId,
+                Valor = valor
+            });
+        }
+        else
+        {
+            existente.Valor = valor;
+        }
+
+        await _db.SaveChangesAsync();
     }
 }
