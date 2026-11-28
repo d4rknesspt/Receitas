@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { AuthService } from '../../core/auth.service';
 import { DIFICULDADES, Receita } from '../../core/models';
 import { ReceitasApi } from '../../core/receitas-api';
 
@@ -11,6 +12,7 @@ import { ReceitasApi } from '../../core/receitas-api';
 export class ReceitaDetalhe {
   private api = inject(ReceitasApi);
   private route = inject(ActivatedRoute);
+  protected auth = inject(AuthService);
 
   receita = signal<Receita | null>(null);
   erro = signal('');

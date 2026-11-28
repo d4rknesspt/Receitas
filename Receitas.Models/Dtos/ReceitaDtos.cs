@@ -13,6 +13,8 @@ public class ReceitaDto
     public Dificuldade Dificuldade { get; set; }
     public int DuracaoMinutos { get; set; }
     public bool Validada { get; set; }
+    public int AutorId { get; set; }
+    public string Autor { get; set; } = string.Empty;
     public List<ReceitaIngredienteDto> Ingredientes { get; set; } = new();
 }
 

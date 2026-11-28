@@ -14,6 +14,8 @@ export interface Receita {
   dificuldade: number;
   duracaoMinutos: number;
   validada: boolean;
+  autorId: number;
+  autor: string;
   ingredientes: ReceitaIngrediente[];
 }
 
@@ -43,6 +45,7 @@ export interface Registo {
 }
 
 export interface AuthResposta {
+  id: number;
   token: string;
   expiraEm: string;
   nome: string;

@@ -19,6 +19,11 @@ export class AuthService {
     return this.sessao()?.token ?? null;
   }
 
+  podeEditar(autorId: number): boolean {
+    const utilizador = this.sessao();
+    return utilizador !== null && (utilizador.perfil === 'Administrador' || utilizador.id === autorId);
+  }
+
   login(dados: Login) {
     return this.http
       .post<AuthResposta>(`${API_URL}/auth/login`, dados)
@@ -48,7 +53,8 @@ export class AuthService {
         return null;
       }
       const sessao = JSON.parse(texto) as AuthResposta;
-      return new Date(sessao.expiraEm) > new Date() ? sessao : null;
+      const valida = typeof sessao.id === 'number' && new Date(sessao.expiraEm) > new Date();
+      return valida ? sessao : null;
     } catch {
       return null;
     }
