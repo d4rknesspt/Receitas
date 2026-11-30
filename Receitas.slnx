@@ -3,4 +3,5 @@
   <Project Path="Receitas.DAL/Receitas.DAL.csproj" />
   <Project Path="Receitas.Models/Receitas.Models.csproj" />
   <Project Path="Receitas.Services/Receitas.Services.csproj" />
+  <Project Path="Receitas.Tests/Receitas.Tests.csproj" />
 </Solution>
