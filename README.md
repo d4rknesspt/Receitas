@@ -101,7 +101,7 @@ São contas fictícias, criadas só para avaliação.
 
 Importar o ficheiro da pasta `POSTMAN`. A variável `baseUrl` está em `https://localhost:7031`. O pedido **Login** guarda o token automaticamente, e os pedidos seguintes usam-no.
 
-Ordem sugerida: **Login**, **Criar receita**, Atualizar, Validar e Apagar receita; **Login Filipe**, **Propor ingrediente**, **Login** (administrador), Editar e Validar ingrediente; **Listar utilizadores**, Bloquear e Desbloquear. Quando um pedido responde **401**, o token expirou (dura 60 minutos): basta voltar a fazer o login.
+Ordem sugerida: **Login**, **Criar receita**, Atualizar, Validar e Apagar receita; **Login Filipe**, **Propor ingrediente**, **Login** (administrador), Editar e Validar ingrediente; **Listar utilizadores**, Bloquear e Desbloquear. Quando um pedido responde **401**, o token expirou (dura 60 minutos): basta voltar a fazer o login. Para os comentários: Criar comentário e depois Apagar comentário. Para as outras funcionalidades, com o Login Filipe: Listar favoritos, Desmarcar e Marcar favorita; Ver perfil, Atualizar perfil e Alterar palavra-passe.
 
 ## Notas
 
