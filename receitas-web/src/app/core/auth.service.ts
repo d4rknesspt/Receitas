@@ -36,6 +36,10 @@ export class AuthService {
       .pipe(tap((resposta) => this.guardar(resposta)));
   }
 
+  atualizarSessao(resposta: AuthResposta) {
+    this.guardar(resposta);
+  }
+
   sair() {
     localStorage.removeItem(CHAVE);
     this.sessao.set(null);

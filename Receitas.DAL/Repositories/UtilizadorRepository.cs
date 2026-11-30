@@ -18,9 +18,10 @@ public class UtilizadorRepository : IUtilizadorRepository
             .FirstOrDefaultAsync(u => u.Email == email);
     }
 
-    public async Task<bool> EmailExisteAsync(string email)
+    public async Task<bool> EmailExisteAsync(string email, int? ignorarId = null)
     {
-        return await _db.Utilizadores.AnyAsync(u => u.Email == email);
+        return await _db.Utilizadores.AnyAsync(u =>
+            u.Email == email && (ignorarId == null || u.Id != ignorarId));
     }
 
     public async Task<Utilizador> CriarAsync(Utilizador utilizador)
@@ -54,5 +55,11 @@ public class UtilizadorRepository : IUtilizadorRepository
         utilizador.Bloqueado = bloqueado;
         await _db.SaveChangesAsync();
         return true;
+    }
+
+    public async Task AtualizarAsync(Utilizador utilizador)
+    {
+        _db.Utilizadores.Update(utilizador);
+        await _db.SaveChangesAsync();
     }
 }
