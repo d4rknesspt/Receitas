@@ -63,6 +63,65 @@ public class AuthService : IAuthService
         return GerarResposta(utilizador);
     }
 
+    public async Task<PerfilDto?> ObterPerfilAsync(int utilizadorId)
+    {
+        var utilizador = await _repositorio.ObterPorIdAsync(utilizadorId);
+
+        if (utilizador == null)
+        {
+            return null;
+        }
+
+        return new PerfilDto
+        {
+            Id = utilizador.Id,
+            Nome = utilizador.Nome,
+            Email = utilizador.Email,
+            Perfil = utilizador.Perfil.ToString()
+        };
+    }
+
+    public async Task<AuthRespostaDto?> AtualizarPerfilAsync(int utilizadorId, PerfilAtualizarDto dto)
+    {
+        var utilizador = await _repositorio.ObterPorIdAsync(utilizadorId);
+
+        if (utilizador == null)
+        {
+            return null;
+        }
+
+        var email = dto.Email.Trim().ToLowerInvariant();
+
+        if (await _repositorio.EmailExisteAsync(email, utilizadorId))
+        {
+            throw new RegraNegocioException("Já existe uma conta com esse email.");
+        }
+
+        utilizador.Nome = dto.Nome.Trim();
+        utilizador.Email = email;
+
+        await _repositorio.AtualizarAsync(utilizador);
+
+        return GerarResposta(utilizador);
+    }
+
+    public async Task AlterarPasswordAsync(int utilizadorId, AlterarPasswordDto dto)
+    {
+        var utilizador = await _repositorio.ObterPorIdAsync(utilizadorId)
+            ?? throw new RegraNegocioException("Utilizador não encontrado.");
+
+        var resultado = _hasher.VerifyHashedPassword(utilizador, utilizador.PasswordHash, dto.PasswordAtual);
+
+        if (resultado == PasswordVerificationResult.Failed)
+        {
+            throw new RegraNegocioException("A palavra-passe atual não está correta.");
+        }
+
+        utilizador.PasswordHash = _hasher.HashPassword(utilizador, dto.NovaPassword);
+
+        await _repositorio.AtualizarAsync(utilizador);
+    }
+
     private AuthRespostaDto GerarResposta(Utilizador utilizador)
     {
         var expiraEm = DateTime.UtcNow.AddMinutes(_jwt.ExpiraEmMinutos);

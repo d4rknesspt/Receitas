@@ -27,7 +27,9 @@
     <ul class="navbar-nav ms-auto align-items-center">
       @if (auth.autenticado()) {
         <li class="nav-item">
-          <span class="navbar-text me-3">Olá, {{ auth.utilizador()?.nome }}</span>
+          <a class="nav-link me-2" routerLink="/area-pessoal" routerLinkActive="active">
+            Olá, {{ auth.utilizador()?.nome }}
+          </a>
         </li>
         <li class="nav-item">
           <button class="btn btn-outline-light btn-sm" (click)="sair()">Sair</button>
