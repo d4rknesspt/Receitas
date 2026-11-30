@@ -16,6 +16,8 @@ public class ReceitasDbContext : DbContext
     public DbSet<ReceitaIngrediente> ReceitaIngredientes => Set<ReceitaIngrediente>();
     public DbSet<Utilizador> Utilizadores => Set<Utilizador>();
     public DbSet<Classificacao> Classificacoes => Set<Classificacao>();
+    public DbSet<Comentario> Comentarios => Set<Comentario>();
+    public DbSet<Favorito> Favoritos => Set<Favorito>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -35,6 +37,22 @@ public class ReceitasDbContext : DbContext
 
         modelBuilder.Entity<Classificacao>()
             .HasIndex(c => new { c.ReceitaId, c.UtilizadorId })
+            .IsUnique();
+
+        modelBuilder.Entity<Comentario>()
+            .HasOne(c => c.Utilizador)
+            .WithMany()
+            .HasForeignKey(c => c.UtilizadorId)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<Favorito>()
+            .HasOne(f => f.Utilizador)
+            .WithMany()
+            .HasForeignKey(f => f.UtilizadorId)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<Favorito>()
+            .HasIndex(f => new { f.ReceitaId, f.UtilizadorId })
             .IsUnique();
     }
 }

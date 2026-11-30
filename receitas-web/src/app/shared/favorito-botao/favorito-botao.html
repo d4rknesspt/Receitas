@@ -1,0 +1,10 @@
+<button
+  type="button"
+  class="coracao"
+  [class.ativo]="favorita()"
+  [title]="favorita() ? 'Remover dos favoritos' : 'Adicionar aos favoritos'"
+  [attr.aria-label]="favorita() ? 'Remover dos favoritos' : 'Adicionar aos favoritos'"
+  (click)="alternar.emit()"
+>
+  {{ favorita() ? '♥' : '♡' }}
+</button>

@@ -11,4 +11,5 @@ public interface IReceitaRepository
     Task<bool> DefinirValidacaoAsync(int id, bool validada);
     Task<bool> ApagarAsync(int id);
     Task GuardarClassificacaoAsync(int receitaId, int utilizadorId, int valor);
+    Task DefinirFavoritoAsync(int receitaId, int utilizadorId, bool favorito);
 }

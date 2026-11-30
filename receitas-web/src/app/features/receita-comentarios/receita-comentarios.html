@@ -1,0 +1,45 @@
+<hr class="my-4" />
+<h2 class="h5">Comentários ({{ comentarios().length }})</h2>
+
+@if (erro()) {
+  <div class="alert alert-danger">{{ erro() }}</div>
+}
+
+@if (!validada()) {
+  <p class="text-muted">Os comentários ficam disponíveis depois de a receita ser validada.</p>
+} @else if (auth.autenticado()) {
+  <div class="mb-3">
+    <textarea
+      rows="3"
+      class="form-control"
+      placeholder="Escreva um comentário..."
+      [formControl]="texto"
+      [class.is-invalid]="texto.invalid && texto.touched"
+    ></textarea>
+    <div class="invalid-feedback">O comentário deve ter entre 2 e 1000 caracteres.</div>
+    <button type="button" class="btn btn-primary btn-sm mt-2" (click)="enviar()" [disabled]="aEnviar()">
+      Comentar
+    </button>
+  </div>
+} @else {
+  <p><a routerLink="/login">Entre</a> para comentar.</p>
+}
+
+@for (c of comentarios(); track c.id) {
+  <div class="border rounded p-3 mb-2">
+    <div class="d-flex justify-content-between align-items-start">
+      <div>
+        <strong>{{ c.autor }}</strong>
+        <span class="text-muted small"> · {{ c.data | date: 'dd/MM/yyyy HH:mm' }}</span>
+      </div>
+      @if (podeApagar(c)) {
+        <button type="button" class="btn btn-outline-danger btn-sm" (click)="apagar(c)">
+          Apagar
+        </button>
+      }
+    </div>
+    <p class="mb-0 mt-2" style="white-space: pre-line">{{ c.texto }}</p>
+  </div>
+} @empty {
+  <p class="text-muted">Ainda não há comentários.</p>
+}

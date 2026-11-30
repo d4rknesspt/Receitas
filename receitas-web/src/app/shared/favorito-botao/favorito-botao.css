@@ -1,0 +1,14 @@
+.coracao {
+  font-size: 1.6rem;
+  line-height: 1;
+  background: none;
+  border: 0;
+  padding: 0 4px;
+  color: #888;
+  cursor: pointer;
+}
+
+.coracao:hover,
+.coracao.ativo {
+  color: #d62839;
+}

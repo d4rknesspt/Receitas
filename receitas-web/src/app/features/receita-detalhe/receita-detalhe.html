@@ -9,11 +9,16 @@
     <div class="card-body p-4">
       <div class="d-flex justify-content-between align-items-start">
         <h1 class="h3">{{ r.titulo }}</h1>
-        @if (auth.podeEditar(r.autorId)) {
-          <a class="btn btn-outline-primary btn-sm" [routerLink]="['/receitas', r.id, 'editar']">
-            Editar
-          </a>
-        }
+        <div class="d-flex align-items-center gap-2">
+          @if (auth.autenticado() && r.validada) {
+            <app-favorito-botao [favorita]="r.eFavorita" (alternar)="alternarFavorita()" />
+          }
+          @if (auth.podeEditar(r.autorId)) {
+            <a class="btn btn-outline-primary btn-sm" [routerLink]="['/receitas', r.id, 'editar']">
+              Editar
+            </a>
+          }
+        </div>
       </div>
 
       <p class="text-muted mb-2">
@@ -65,6 +70,8 @@
 
       <h2 class="h5 mt-4">Modo de preparação</h2>
       <p style="white-space: pre-line">{{ r.modoPreparacao }}</p>
+
+      <app-receita-comentarios [receitaId]="r.id" [validada]="r.validada" />
     </div>
   </div>
 }

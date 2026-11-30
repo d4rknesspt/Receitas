@@ -18,6 +18,7 @@ public class ReceitaRepository : IReceitaRepository
             .Include(r => r.Categoria)
             .Include(r => r.Autor)
             .Include(r => r.Classificacoes)
+            .Include(r => r.Favoritos)
             .Include(r => r.Ingredientes)
                 .ThenInclude(ri => ri.Ingrediente)
             .ToListAsync();
@@ -29,6 +30,7 @@ public class ReceitaRepository : IReceitaRepository
             .Include(r => r.Categoria)
             .Include(r => r.Autor)
             .Include(r => r.Classificacoes)
+            .Include(r => r.Favoritos)
             .Include(r => r.Ingredientes)
                 .ThenInclude(ri => ri.Ingrediente)
             .FirstOrDefaultAsync(r => r.Id == id);
@@ -119,6 +121,23 @@ public class ReceitaRepository : IReceitaRepository
         else
         {
             existente.Valor = valor;
+        }
+
+        await _db.SaveChangesAsync();
+    }
+
+    public async Task DefinirFavoritoAsync(int receitaId, int utilizadorId, bool favorito)
+    {
+        var existente = await _db.Favoritos
+            .FirstOrDefaultAsync(f => f.ReceitaId == receitaId && f.UtilizadorId == utilizadorId);
+
+        if (favorito && existente == null)
+        {
+            _db.Favoritos.Add(new Favorito { ReceitaId = receitaId, UtilizadorId = utilizadorId });
+        }
+        else if (!favorito && existente != null)
+        {
+            _db.Favoritos.Remove(existente);
         }
 
         await _db.SaveChangesAsync();

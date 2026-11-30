@@ -19,4 +19,5 @@ public class Receita
 
     public List<ReceitaIngrediente> Ingredientes { get; set; } = new();
     public List<Classificacao> Classificacoes { get; set; } = new();
+    public List<Favorito> Favoritos { get; set; } = new();
 }

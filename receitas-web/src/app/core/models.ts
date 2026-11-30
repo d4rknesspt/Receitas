@@ -19,6 +19,7 @@ export interface Receita {
   classificacaoMedia: number | null;
   totalVotos: number;
   minhaClassificacao: number | null;
+  eFavorita: boolean;
   ingredientes: ReceitaIngrediente[];
 }
 
@@ -26,6 +27,14 @@ export interface ClassificacaoResumo {
   classificacaoMedia: number | null;
   totalVotos: number;
   minhaClassificacao: number | null;
+}
+
+export interface Comentario {
+  id: number;
+  texto: string;
+  data: string;
+  autorId: number;
+  autor: string;
 }
 
 export interface FiltroReceitas {

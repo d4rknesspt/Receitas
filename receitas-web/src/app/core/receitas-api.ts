@@ -41,4 +41,16 @@ export class ReceitasApi {
   classificar(id: number, valor: number): Observable<ClassificacaoResumo> {
     return this.http.put<ClassificacaoResumo>(`${API_URL}/receitas/${id}/classificacao`, { valor });
   }
+
+  favoritar(id: number): Observable<void> {
+    return this.http.put<void>(`${API_URL}/receitas/${id}/favorito`, {});
+  }
+
+  desfavoritar(id: number): Observable<void> {
+    return this.http.delete<void>(`${API_URL}/receitas/${id}/favorito`);
+  }
+
+  favoritas(): Observable<Receita[]> {
+    return this.http.get<Receita[]>(`${API_URL}/favoritos`);
+  }
 }

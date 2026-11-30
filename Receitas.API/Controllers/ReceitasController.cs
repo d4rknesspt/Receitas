@@ -97,6 +97,36 @@ public class ReceitasController : ControllerBase
         }
     }
 
+    [Authorize]
+    [HttpPut("{id}/favorito")]
+    public async Task<IActionResult> MarcarFavorita(int id)
+    {
+        try
+        {
+            var encontrada = await _servico.DefinirFavoritaAsync(id, UtilizadorId, true);
+            return encontrada ? NoContent() : NotFound();
+        }
+        catch (RegraNegocioException e)
+        {
+            return BadRequest(new { mensagem = e.Message });
+        }
+    }
+
+    [Authorize]
+    [HttpDelete("{id}/favorito")]
+    public async Task<IActionResult> DesmarcarFavorita(int id)
+    {
+        var encontrada = await _servico.DefinirFavoritaAsync(id, UtilizadorId, false);
+        return encontrada ? NoContent() : NotFound();
+    }
+
+    [Authorize]
+    [HttpGet("~/api/favoritos")]
+    public async Task<ActionResult<List<ReceitaDto>>> ObterFavoritas()
+    {
+        return Ok(await _servico.ObterFavoritasAsync(UtilizadorId));
+    }
+
     private IActionResult TraduzirResultado(ResultadoOperacao resultado)
     {
         return resultado switch

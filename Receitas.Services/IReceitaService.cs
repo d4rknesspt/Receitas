@@ -11,4 +11,6 @@ public interface IReceitaService
     Task<ResultadoOperacao> ApagarAsync(int id, int utilizadorId, bool eAdmin);
     Task<bool> ValidarAsync(int id);
     Task<ClassificacaoResumoDto?> ClassificarAsync(int receitaId, int valor, int utilizadorId);
+    Task<bool> DefinirFavoritaAsync(int receitaId, int utilizadorId, bool favorita);
+    Task<List<ReceitaDto>> ObterFavoritasAsync(int utilizadorId);
 }

@@ -59,7 +59,12 @@
     <div class="col-md-4">
       <div class="card h-100">
         <div class="card-body">
-          <h5 class="card-title">{{ r.titulo }}</h5>
+          <div class="d-flex justify-content-between align-items-start">
+            <h5 class="card-title">{{ r.titulo }}</h5>
+            @if (auth.autenticado() && r.validada) {
+              <app-favorito-botao [favorita]="r.eFavorita" (alternar)="alternarFavorita(r)" />
+            }
+          </div>
           <p class="text-muted mb-2">{{ r.categoria }} · {{ r.duracaoMinutos }} min</p>
           <div class="mb-2">
             <app-estrelas [media]="r.classificacaoMedia" [total]="r.totalVotos" />
