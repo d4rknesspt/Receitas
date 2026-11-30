@@ -163,6 +163,35 @@ public class ReceitaService : IReceitaService
         };
     }
 
+    public async Task<bool> DefinirFavoritaAsync(int receitaId, int utilizadorId, bool favorita)
+    {
+        var receita = await _repositorio.ObterPorIdAsync(receitaId);
+
+        if (receita == null)
+        {
+            return false;
+        }
+
+        if (favorita && !receita.Validada)
+        {
+            throw new RegraNegocioException("Só é possível marcar como favoritas receitas validadas.");
+        }
+
+        await _repositorio.DefinirFavoritoAsync(receitaId, utilizadorId, favorita);
+        return true;
+    }
+
+    public async Task<List<ReceitaDto>> ObterFavoritasAsync(int utilizadorId)
+    {
+        var todas = await _repositorio.ObterTodasAsync();
+
+        return todas
+            .Where(r => r.Favoritos.Any(f => f.UtilizadorId == utilizadorId))
+            .Where(r => PodeVer(r, utilizadorId, false))
+            .Select(r => ParaDto(r, utilizadorId))
+            .ToList();
+    }
+
     private async Task ValidarIngredientesAsync(ReceitaGuardarDto dto)
     {
         var ids = dto.Ingredientes.Select(i => i.IngredienteId).ToList();
@@ -235,6 +264,7 @@ public class ReceitaService : IReceitaService
             ClassificacaoMedia = MediaDe(r),
             TotalVotos = r.Classificacoes.Count,
             MinhaClassificacao = VotoDe(r, utilizadorId),
+            EFavorita = utilizadorId.HasValue && r.Favoritos.Any(f => f.UtilizadorId == utilizadorId.Value),
             Ingredientes = r.Ingredientes.Select(ri => new ReceitaIngredienteDto
             {
                 IngredienteId = ri.IngredienteId,

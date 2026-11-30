@@ -18,6 +18,7 @@ public class ReceitaDto
     public int? ClassificacaoMedia { get; set; }
     public int TotalVotos { get; set; }
     public int? MinhaClassificacao { get; set; }
+    public bool EFavorita { get; set; }
     public List<ReceitaIngredienteDto> Ingredientes { get; set; } = new();
 }
 
