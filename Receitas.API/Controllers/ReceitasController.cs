@@ -82,6 +82,21 @@ public class ReceitasController : ControllerBase
         return validada ? NoContent() : NotFound();
     }
 
+    [Authorize]
+    [HttpPut("{id}/classificacao")]
+    public async Task<ActionResult<ClassificacaoResumoDto>> Classificar(int id, ClassificarDto dto)
+    {
+        try
+        {
+            var resumo = await _servico.ClassificarAsync(id, dto.Valor, UtilizadorId);
+            return resumo == null ? NotFound() : Ok(resumo);
+        }
+        catch (RegraNegocioException e)
+        {
+            return BadRequest(new { mensagem = e.Message });
+        }
+    }
+
     private IActionResult TraduzirResultado(ResultadoOperacao resultado)
     {
         return resultado switch

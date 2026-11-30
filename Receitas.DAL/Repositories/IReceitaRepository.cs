@@ -8,6 +8,7 @@ public interface IReceitaRepository
     Task<Receita?> ObterPorIdAsync(int id);
     Task<Receita> CriarAsync(Receita receita);
     Task<bool> AtualizarAsync(Receita receita);
-    Task<bool> ApagarAsync(int id);
     Task<bool> DefinirValidacaoAsync(int id, bool validada);
+    Task<bool> ApagarAsync(int id);
+    Task GuardarClassificacaoAsync(int receitaId, int utilizadorId, int valor);
 }

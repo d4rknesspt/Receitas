@@ -58,7 +58,7 @@ public class ReceitaService : IReceitaService
                 ri.Ingrediente.Nome.Contains(ingrediente, StringComparison.OrdinalIgnoreCase)));
         }
 
-        return receitas.Select(ParaDto).ToList();
+        return receitas.Select(r => ParaDto(r, utilizadorId)).ToList();
     }
 
     public async Task<ReceitaDto?> ObterPorIdAsync(int id, int? utilizadorId, bool eAdmin)
@@ -70,7 +70,7 @@ public class ReceitaService : IReceitaService
             return null;
         }
 
-        return ParaDto(receita);
+        return ParaDto(receita, utilizadorId);
     }
 
     public async Task<ReceitaDto> CriarAsync(ReceitaGuardarDto dto, int autorId)
@@ -84,7 +84,7 @@ public class ReceitaService : IReceitaService
         var criada = await _repositorio.CriarAsync(receita);
 
         var completa = await _repositorio.ObterPorIdAsync(criada.Id);
-        return ParaDto(completa!);
+        return ParaDto(completa!, autorId);
     }
 
     public async Task<ResultadoOperacao> AtualizarAsync(int id, ReceitaGuardarDto dto, int utilizadorId, bool eAdmin)
@@ -132,6 +132,37 @@ public class ReceitaService : IReceitaService
         return _repositorio.DefinirValidacaoAsync(id, true);
     }
 
+    public async Task<ClassificacaoResumoDto?> ClassificarAsync(int receitaId, int valor, int utilizadorId)
+    {
+        var receita = await _repositorio.ObterPorIdAsync(receitaId);
+
+        if (receita == null)
+        {
+            return null;
+        }
+
+        if (!receita.Validada)
+        {
+            throw new RegraNegocioException("Só é possível classificar receitas validadas.");
+        }
+
+        if (receita.AutorId == utilizadorId)
+        {
+            throw new RegraNegocioException("Não pode classificar a sua própria receita.");
+        }
+
+        await _repositorio.GuardarClassificacaoAsync(receitaId, utilizadorId, valor);
+
+        var atualizada = await _repositorio.ObterPorIdAsync(receitaId);
+
+        return new ClassificacaoResumoDto
+        {
+            ClassificacaoMedia = MediaDe(atualizada!),
+            TotalVotos = atualizada!.Classificacoes.Count,
+            MinhaClassificacao = VotoDe(atualizada, utilizadorId)
+        };
+    }
+
     private async Task ValidarIngredientesAsync(ReceitaGuardarDto dto)
     {
         var ids = dto.Ingredientes.Select(i => i.IngredienteId).ToList();
@@ -169,7 +200,25 @@ public class ReceitaService : IReceitaService
         }
     }
 
-    private static ReceitaDto ParaDto(Receita r)
+    private static int? MediaDe(Receita receita)
+    {
+        return CalculoClassificacao.MediaArredondada(receita.Classificacoes.Select(c => c.Valor).ToList());
+    }
+
+    private static int? VotoDe(Receita receita, int? utilizadorId)
+    {
+        if (!utilizadorId.HasValue)
+        {
+            return null;
+        }
+
+        return receita.Classificacoes
+            .Where(c => c.UtilizadorId == utilizadorId.Value)
+            .Select(c => (int?)c.Valor)
+            .FirstOrDefault();
+    }
+
+    private static ReceitaDto ParaDto(Receita r, int? utilizadorId)
     {
         return new ReceitaDto
         {
@@ -183,6 +232,9 @@ public class ReceitaService : IReceitaService
             Validada = r.Validada,
             AutorId = r.AutorId,
             Autor = r.Autor?.Nome ?? string.Empty,
+            ClassificacaoMedia = MediaDe(r),
+            TotalVotos = r.Classificacoes.Count,
+            MinhaClassificacao = VotoDe(r, utilizadorId),
             Ingredientes = r.Ingredientes.Select(ri => new ReceitaIngredienteDto
             {
                 IngredienteId = ri.IngredienteId,

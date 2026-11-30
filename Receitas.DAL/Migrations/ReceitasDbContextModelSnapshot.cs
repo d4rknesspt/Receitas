@@ -38,6 +38,33 @@ namespace Receitas.DAL.Migrations
                     b.ToTable("Categorias");
                 });
 
+            modelBuilder.Entity("Receitas.Models.Classificacao", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ReceitaId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UtilizadorId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Valor")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UtilizadorId");
+
+                    b.HasIndex("ReceitaId", "UtilizadorId")
+                        .IsUnique();
+
+                    b.ToTable("Classificacoes");
+                });
+
             modelBuilder.Entity("Receitas.Models.Ingrediente", b =>
                 {
                     b.Property<int>("Id")
@@ -166,6 +193,25 @@ namespace Receitas.DAL.Migrations
                     b.ToTable("Utilizadores");
                 });
 
+            modelBuilder.Entity("Receitas.Models.Classificacao", b =>
+                {
+                    b.HasOne("Receitas.Models.Receita", "Receita")
+                        .WithMany("Classificacoes")
+                        .HasForeignKey("ReceitaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Receitas.Models.Utilizador", "Utilizador")
+                        .WithMany()
+                        .HasForeignKey("UtilizadorId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Receita");
+
+                    b.Navigation("Utilizador");
+                });
+
             modelBuilder.Entity("Receitas.Models.Receita", b =>
                 {
                     b.HasOne("Receitas.Models.Utilizador", "Autor")
@@ -206,6 +252,8 @@ namespace Receitas.DAL.Migrations
 
             modelBuilder.Entity("Receitas.Models.Receita", b =>
                 {
+                    b.Navigation("Classificacoes");
+
                     b.Navigation("Ingredientes");
                 });
 #pragma warning restore 612, 618

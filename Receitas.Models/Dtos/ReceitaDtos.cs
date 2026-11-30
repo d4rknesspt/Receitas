@@ -15,6 +15,9 @@ public class ReceitaDto
     public bool Validada { get; set; }
     public int AutorId { get; set; }
     public string Autor { get; set; } = string.Empty;
+    public int? ClassificacaoMedia { get; set; }
+    public int TotalVotos { get; set; }
+    public int? MinhaClassificacao { get; set; }
     public List<ReceitaIngredienteDto> Ingredientes { get; set; } = new();
 }
 
@@ -24,6 +27,13 @@ public class ReceitaIngredienteDto
     public string Ingrediente { get; set; } = string.Empty;
     public decimal Quantidade { get; set; }
     public string Unidade { get; set; } = string.Empty;
+}
+
+public class ClassificacaoResumoDto
+{
+    public int? ClassificacaoMedia { get; set; }
+    public int TotalVotos { get; set; }
+    public int? MinhaClassificacao { get; set; }
 }
 
 // O que a API RECEBE ao criar ou atualizar
@@ -57,4 +67,10 @@ public class ReceitaIngredienteGuardarDto
 
     [Required, StringLength(30)]
     public string Unidade { get; set; } = string.Empty;
+}
+
+public class ClassificarDto
+{
+    [Range(1, 5)]
+    public int Valor { get; set; }
 }

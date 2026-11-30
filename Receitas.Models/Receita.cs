@@ -18,4 +18,5 @@ public class Receita
     public Utilizador Autor { get; set; } = null!;
 
     public List<ReceitaIngrediente> Ingredientes { get; set; } = new();
+    public List<Classificacao> Classificacoes { get; set; } = new();
 }

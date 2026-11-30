@@ -1,0 +1,16 @@
+.estrela {
+  font-size: 1.4rem;
+  line-height: 1;
+  color: #d0d0d0;
+  background: none;
+  border: 0;
+  padding: 0 1px;
+}
+
+.estrela.cheia {
+  color: #f5a623;
+}
+
+.estrela.interativa {
+  cursor: pointer;
+}

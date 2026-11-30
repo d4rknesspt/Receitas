@@ -1,0 +1,27 @@
+<span class="d-inline-flex align-items-center gap-2">
+  <span (mouseleave)="sobre.set(0)">
+    @for (n of estrelas; track n) {
+      @if (podeVotar()) {
+        <button
+          type="button"
+          class="estrela interativa"
+          [class.cheia]="n <= valorMostrado()"
+          [attr.aria-label]="'Dar ' + n + ' estrelas'"
+          (mouseenter)="sobre.set(n)"
+          (click)="votar.emit(n)"
+        >
+          ★
+        </button>
+      } @else {
+        <span class="estrela" [class.cheia]="n <= valorMostrado()">★</span>
+      }
+    }
+  </span>
+
+  @if (media() !== null) {
+    <span class="fw-semibold">{{ media() }}</span>
+    <span class="text-muted small">({{ total() }} {{ total() === 1 ? 'voto' : 'votos' }})</span>
+  } @else {
+    <span class="text-muted small">Sem votos</span>
+  }
+</span>

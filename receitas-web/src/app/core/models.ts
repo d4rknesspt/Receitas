@@ -16,7 +16,16 @@ export interface Receita {
   validada: boolean;
   autorId: number;
   autor: string;
+  classificacaoMedia: number | null;
+  totalVotos: number;
+  minhaClassificacao: number | null;
   ingredientes: ReceitaIngrediente[];
+}
+
+export interface ClassificacaoResumo {
+  classificacaoMedia: number | null;
+  totalVotos: number;
+  minhaClassificacao: number | null;
 }
 
 export interface FiltroReceitas {
