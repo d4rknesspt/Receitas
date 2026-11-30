@@ -4,10 +4,11 @@ import { RouterLink } from '@angular/router';
 import { CatalogoApi } from '../../core/catalogo-api';
 import { Categoria, DIFICULDADES, FiltroReceitas, Receita } from '../../core/models';
 import { ReceitasApi } from '../../core/receitas-api';
+import { Estrelas } from '../../shared/estrelas/estrelas';
 
 @Component({
   selector: 'app-receitas-lista',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, Estrelas],
   templateUrl: './receitas-lista.html',
 })
 export class ReceitasLista {

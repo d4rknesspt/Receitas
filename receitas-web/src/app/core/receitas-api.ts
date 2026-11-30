@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_URL } from './api.config';
-import { FiltroReceitas, Receita, ReceitaGuardar } from './models';
+import { ClassificacaoResumo, FiltroReceitas, Receita, ReceitaGuardar } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class ReceitasApi {
@@ -36,5 +36,9 @@ export class ReceitasApi {
 
   apagar(id: number): Observable<void> {
     return this.http.delete<void>(`${API_URL}/receitas/${id}`);
+  }
+
+  classificar(id: number, valor: number): Observable<ClassificacaoResumo> {
+    return this.http.put<ClassificacaoResumo>(`${API_URL}/receitas/${id}/classificacao`, { valor });
   }
 }

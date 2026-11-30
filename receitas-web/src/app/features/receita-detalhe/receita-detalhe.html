@@ -16,10 +16,35 @@
         }
       </div>
 
-      <p class="text-muted">
+      <p class="text-muted mb-2">
         {{ r.categoria }} · {{ r.duracaoMinutos }} min · {{ dificuldades[r.dificuldade] }} · por
         {{ r.autor }}
       </p>
+
+      <div class="mb-3">
+        <app-estrelas
+          [media]="r.classificacaoMedia"
+          [total]="r.totalVotos"
+          [podeVotar]="podeVotar(r)"
+          (votar)="classificar($event)"
+        />
+        <div class="small text-muted">
+          @if (!auth.autenticado()) {
+            <a routerLink="/login">Entre para classificar</a>
+          } @else if (!r.validada) {
+            A classificação fica disponível depois de a receita ser validada.
+          } @else if (r.autorId === auth.utilizador()?.id) {
+            Não pode classificar a sua própria receita.
+          } @else if (r.minhaClassificacao) {
+            O seu voto: {{ r.minhaClassificacao }} (pode alterá-lo).
+          } @else {
+            Clique numa estrela para classificar.
+          }
+        </div>
+        @if (erroVoto()) {
+          <div class="text-danger small">{{ erroVoto() }}</div>
+        }
+      </div>
 
       @if (!r.validada) {
         <div class="alert alert-warning">Esta receita aguarda validação do administrador.</div>
