@@ -1,0 +1,34 @@
+<h1 class="h3 mb-3">Os meus favoritos</h1>
+
+@if (erro()) {
+  <div class="alert alert-danger">{{ erro() }}</div>
+}
+
+<div class="row g-3">
+  @for (r of receitas(); track r.id) {
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start">
+            <h5 class="card-title">{{ r.titulo }}</h5>
+            <app-favorito-botao [favorita]="true" (alternar)="remover(r)" />
+          </div>
+          <p class="text-muted mb-2">{{ r.categoria }} · {{ r.duracaoMinutos }} min</p>
+          <div class="mb-2">
+            <app-estrelas [media]="r.classificacaoMedia" [total]="r.totalVotos" />
+          </div>
+          <span class="badge text-bg-secondary">{{ dificuldades[r.dificuldade] }}</span>
+        </div>
+        <div class="card-footer bg-transparent border-0 pb-3">
+          <a class="btn btn-outline-primary btn-sm" [routerLink]="['/receitas', r.id]">
+            Ver receita
+          </a>
+        </div>
+      </div>
+    </div>
+  } @empty {
+    <p class="text-muted">
+      Ainda não tem receitas favoritas. Clique no coração de uma receita para a guardar aqui.
+    </p>
+  }
+</div>

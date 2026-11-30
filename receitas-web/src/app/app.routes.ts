@@ -5,6 +5,7 @@ import { AdminIngredientes } from './features/admin/admin-ingredientes/admin-ing
 import { AdminLayout } from './features/admin/admin-layout/admin-layout';
 import { AdminReceitas } from './features/admin/admin-receitas/admin-receitas';
 import { AdminUtilizadores } from './features/admin/admin-utilizadores/admin-utilizadores';
+import { Favoritos } from './features/favoritos/favoritos';
 import { LoginPagina } from './features/login/login';
 import { MinhasReceitas } from './features/minhas-receitas/minhas-receitas';
 import { ReceitaDetalhe } from './features/receita-detalhe/receita-detalhe';
@@ -15,6 +16,7 @@ import { RegistoPagina } from './features/registo/registo';
 export const routes: Routes = [
   { path: '', component: ReceitasLista },
   { path: 'minhas-receitas', component: MinhasReceitas, canActivate: [autenticadoGuard] },
+  { path: 'favoritos', component: Favoritos, canActivate: [autenticadoGuard] },
   { path: 'receitas/nova', component: ReceitaForm, canActivate: [autenticadoGuard] },
   { path: 'receitas/:id/editar', component: ReceitaForm, canActivate: [autenticadoGuard] },
   { path: 'receitas/:id', component: ReceitaDetalhe },
