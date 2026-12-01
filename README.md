@@ -1,9 +1,9 @@
-# Receitas
+# Receitas do Bruno
 
 Projeto **Code Developer**: site de gestão de receitas e utilizadores.
 
 - **Backend:** .NET 10, Web API REST, Entity Framework Core, SQL Server LocalDB, autenticação JWT.
-- **Frontend:** Angular (aplicação de página única), Bootstrap.
+- **Frontend:** Angular (aplicação de página única), Bootstrap, com um tema próprio: cores quentes, letras Pacifico (títulos) e Baloo 2 (texto), logótipo e ícone de chapéu de cozinheiro.
 - **Testes:** 71 testes unitários no backend (xUnit) e 39 no Angular (Vitest).
 
 ## Funcionalidades
@@ -85,6 +85,8 @@ ng serve
 ```
 
 Abrir `http://localhost:4200`. (A API só aceita pedidos vindos desse endereço.)
+
+As letras do site (Pacifico e Baloo 2) são instaladas pelo `npm install`, por isso o site tem o mesmo aspeto sem ligação à internet.
 
 ## Utilizadores de teste
 
