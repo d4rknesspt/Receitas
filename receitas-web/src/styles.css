@@ -1,24 +1,247 @@
+/* Letras instaladas no projeto (npm), para funcionarem sem internet */
+@import "@fontsource/pacifico/latin-400.css";
+@import "@fontsource/baloo-2/latin-400.css";
+@import "@fontsource/baloo-2/latin-600.css";
+@import "@fontsource/baloo-2/latin-800.css";
 @import "bootstrap/dist/css/bootstrap.min.css";
 
-/* Estilos próprios: sobrepõem regras do Bootstrap */
-body {
-  background-color: #fffaf5;
+/* Paleta e letras do site */
+:root {
+  --receitas-titulos: "Pacifico", cursive;
+  --receitas-texto: "Baloo 2", system-ui, sans-serif;
+  --receitas-fundo: #2b1710;
+  --receitas-superficie: #3d2217;
+  --receitas-borda: #5a3322;
+  --receitas-borda-campos: #a8714f;
+  --receitas-creme: #ffebd2;
+  --receitas-amarelo: #ffc93c;
+  --receitas-laranja: #ff7a2f;
+  --receitas-tijolo: #8e2a1b;
+
+  --bs-body-font-family: var(--receitas-texto);
 }
 
+/* Tema escuro do Bootstrap, com as cores do site */
+[data-bs-theme="dark"] {
+  --bs-body-bg: #2b1710;
+  --bs-body-bg-rgb: 43, 23, 16;
+  --bs-body-color: #ffebd2;
+  --bs-body-color-rgb: 255, 235, 210;
+  --bs-secondary-color: rgba(255, 235, 210, 0.75);
+  --bs-secondary-bg: #3d2217;
+  --bs-secondary-bg-rgb: 61, 34, 23;
+  --bs-tertiary-bg: #3d2217;
+  --bs-tertiary-bg-rgb: 61, 34, 23;
+  --bs-heading-color: #ffc93c;
+  --bs-border-color: #5a3322;
+  --bs-border-color-translucent: rgba(255, 235, 210, 0.15);
+  --bs-link-color: #ffc93c;
+  --bs-link-color-rgb: 255, 201, 60;
+  --bs-link-hover-color: #ffdb7a;
+  --bs-link-hover-color-rgb: 255, 219, 122;
+}
+
+body {
+  font-size: 1.05rem;
+}
+
+::selection {
+  background: var(--receitas-amarelo);
+  color: var(--receitas-fundo);
+}
+
+/* Títulos na letra manuscrita */
+h1, h2, h3, h4, h5,
+.h1, .h2, .h3, .h4, .h5 {
+  font-family: var(--receitas-titulos);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* Barra de topo */
 .navbar-receitas {
-  background-color: #7c2d12;
+  background-color: var(--receitas-tijolo);
+  border-bottom: 6px solid var(--receitas-amarelo);
+  --bs-navbar-color: var(--receitas-creme);
+  --bs-navbar-hover-color: var(--receitas-amarelo);
+  --bs-navbar-active-color: var(--receitas-amarelo);
+  --bs-navbar-disabled-color: rgba(255, 235, 210, 0.5);
+  --bs-navbar-brand-color: var(--receitas-amarelo);
+  --bs-navbar-brand-hover-color: #ffdb7a;
+  --bs-navbar-toggler-border-color: rgba(255, 235, 210, 0.4);
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 235, 210, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.navbar-receitas .navbar-brand {
+  font-family: var(--receitas-titulos);
+  font-size: 1.8rem;
+  text-shadow: 2px 2px 0 var(--receitas-fundo);
+}
+
+/* Botões */
+.btn {
+  --bs-btn-border-radius: 0.75rem;
+  font-weight: 800;
 }
 
 .btn-primary {
-  --bs-btn-bg: #c2410c;
-  --bs-btn-border-color: #c2410c;
-  --bs-btn-hover-bg: #9a3412;
-  --bs-btn-hover-border-color: #9a3412;
-  --bs-btn-active-bg: #7c2d12;
-  --bs-btn-active-border-color: #7c2d12;
+  --bs-btn-color: #2b1710;
+  --bs-btn-bg: #ffc93c;
+  --bs-btn-border-color: #ffc93c;
+  --bs-btn-hover-color: #2b1710;
+  --bs-btn-hover-bg: #ffd966;
+  --bs-btn-hover-border-color: #ffd966;
+  --bs-btn-active-color: #2b1710;
+  --bs-btn-active-bg: #f0b800;
+  --bs-btn-active-border-color: #f0b800;
+  --bs-btn-disabled-color: #2b1710;
+  --bs-btn-disabled-bg: #ffc93c;
+  --bs-btn-disabled-border-color: #ffc93c;
+  --bs-btn-focus-shadow-rgb: 255, 201, 60;
 }
 
+.btn-outline-primary {
+  --bs-btn-color: #ffc93c;
+  --bs-btn-border-color: #ffc93c;
+  --bs-btn-hover-color: #2b1710;
+  --bs-btn-hover-bg: #ffc93c;
+  --bs-btn-hover-border-color: #ffc93c;
+  --bs-btn-active-color: #2b1710;
+  --bs-btn-active-bg: #f0b800;
+  --bs-btn-active-border-color: #f0b800;
+  --bs-btn-disabled-color: #ffc93c;
+  --bs-btn-disabled-border-color: #ffc93c;
+  --bs-btn-focus-shadow-rgb: 255, 201, 60;
+}
+
+.btn-secondary {
+  --bs-btn-color: #ffebd2;
+  --bs-btn-bg: #5a3322;
+  --bs-btn-border-color: #5a3322;
+  --bs-btn-hover-color: #ffebd2;
+  --bs-btn-hover-bg: #7a4a33;
+  --bs-btn-hover-border-color: #7a4a33;
+  --bs-btn-active-color: #ffebd2;
+  --bs-btn-active-bg: #7a4a33;
+  --bs-btn-active-border-color: #7a4a33;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: #ffebd2;
+  --bs-btn-border-color: #a8714f;
+  --bs-btn-hover-color: #ffebd2;
+  --bs-btn-hover-bg: #5a3322;
+  --bs-btn-hover-border-color: #a8714f;
+  --bs-btn-active-color: #ffebd2;
+  --bs-btn-active-bg: #5a3322;
+  --bs-btn-active-border-color: #a8714f;
+}
+
+/* Cartões */
 .card {
-  border: 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --bs-card-bg: var(--receitas-superficie);
+  --bs-card-border-width: 2px;
+  --bs-card-border-color: var(--receitas-borda);
+  --bs-card-border-radius: 1.25rem;
+  --bs-card-inner-border-radius: calc(1.25rem - 2px);
+  --bs-card-cap-bg: rgba(255, 235, 210, 0.05);
+  box-shadow: none;
+}
+
+.card-title {
+  font-family: var(--receitas-titulos);
+  color: var(--receitas-amarelo);
+  font-size: 1.5rem;
+}
+
+/* Formulários */
+.form-label {
+  font-weight: 800;
+}
+
+.form-control,
+.form-select {
+  border: 2px solid var(--receitas-borda-campos);
+  border-radius: 0.75rem;
+  padding-block: 0.55rem;
+}
+
+.form-control::placeholder {
+  color: #c9a98c;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--receitas-amarelo);
+  box-shadow: 0 0 0 0.25rem rgba(255, 201, 60, 0.3);
+}
+
+.alert {
+  border-radius: 0.9rem;
+}
+
+/* Cabeçalho grande da página inicial */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.5rem;
+  background-color: #8e2a1b;
+  border: 3px solid #ffc93c;
+  border-radius: 1.5rem;
+  padding: 1.5rem 2rem;
+}
+
+.hero-selo {
+  flex: none;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background-color: #2b1710;
+  border: 5px solid #ffc93c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-texto {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.hero-titulo {
+  margin: 0;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: 1.1;
+  color: #ffc93c;
+  text-shadow: 4px 4px 0 #2b1710;
+}
+
+.hero-frase {
+  margin: 0.75rem 0 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #ffebd2;
+}
+
+/* Etiqueta de dificuldade (laranja, só contorno) */
+.etiqueta {
+  background-color: transparent;
+  color: #ff7a2f;
+  border: 2px solid #ff7a2f;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+/* Barra de topo: em ecrãs estreitos, os itens passam para a linha de baixo */
+.navbar-receitas,
+.navbar-receitas > .container {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 767.98px) {
+  .navbar-receitas .navbar-nav {
+    flex-wrap: wrap;
+    width: 100%;
+  }
 }

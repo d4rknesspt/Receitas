@@ -1,0 +1,18 @@
+/* O site ocupa sempre o ecrã todo, para o rodapé ficar em baixo */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.rodape {
+  background-color: #1d0f09;
+  color: #ffebd2;
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  font-weight: 600;
+}
