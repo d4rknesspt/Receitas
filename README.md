@@ -6,6 +6,12 @@ Projeto **Code Developer**: site de gestão de receitas e utilizadores.
 - **Frontend:** Angular (aplicação de página única), Bootstrap, com um tema próprio: cores quentes, letras Pacifico (títulos) e Baloo 2 (texto), logótipo e ícone de chapéu de cozinheiro.
 - **Testes:** 71 testes unitários no backend (xUnit) e 39 no Angular (Vitest).
 
+## Antes de começar
+
+Este projeto foi feito para **Windows**: a base de dados usa o **SQL Server LocalDB**, que só existe nesse sistema. Os requisitos completos estão em **Como correr**.
+
+**Num Mac:** o backend não corre diretamente, porque o LocalDB não existe no macOS. Deve usar-se uma máquina virtual com Windows e instalar lá os requisitos. O site (Angular) corre em qualquer sistema, mas precisa da API a funcionar.
+
 ## Funcionalidades
 
 **Qualquer visitante**
@@ -55,6 +61,7 @@ Projeto **Code Developer**: site de gestão de receitas e utilizadores.
 
 - Visual Studio com a carga de trabalho **ASP.NET e desenvolvimento Web** (inclui o SQL Server LocalDB) e o **SDK do .NET 10**.
 - **Node.js** (versão LTS recente) e o **Angular CLI** (`npm install -g @angular/cli`).
+- **Git**, para descarregar o projeto: `git clone https://github.com/d4rknesspt/Receitas.git`
 
 ### 1. Backend
 
