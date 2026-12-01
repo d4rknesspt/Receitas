@@ -64,11 +64,15 @@ Projeto **Code Developer**: site de gestão de receitas e utilizadores.
 
 A API fica em `https://localhost:7031`. Se o browser não confiar no certificado de desenvolvimento, correr uma vez: `dotnet dev-certs https --trust`.
 
-Para repor os dados de exemplo: parar a API e correr, na pasta do repositório,
+Para repor os dados de exemplo (opcional): parar a API e, na pasta do repositório, correr:
 
 ```
+dotnet tool install --global dotnet-ef
+dotnet restore
 dotnet ef database drop --project Receitas.DAL --startup-project Receitas.API --force
 ```
+
+(A primeira linha só é precisa se a ferramenta `dotnet-ef` ainda não estiver instalada.) Ao arrancar de novo, a API volta a criar a base e os dados.
 
 ### 2. Frontend
 
