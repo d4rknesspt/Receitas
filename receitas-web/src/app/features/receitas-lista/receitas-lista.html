@@ -1,6 +1,19 @@
-<h1 class="h3 mb-3">Receitas</h1>
+<header class="hero mb-4">
+  <div class="hero-selo">
+    <svg width="110" height="110" viewBox="0 0 120 120" aria-hidden="true">
+      <path d="M30 84 L30 62 C14 62 10 38 30 34 C32 16 54 14 60 28 C68 14 90 18 90 34 C110 38 106 62 90 62 L90 84 Z" fill="#FFEBD2" stroke="#2B1710" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M44 66 V82 M60 62 V82 M76 66 V82" fill="none" stroke="#2B1710" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+      <rect x="28" y="84" width="64" height="16" rx="4" fill="#FFC93C" stroke="#2B1710" stroke-width="4"/>
+    </svg>
+  </div>
+  <div class="hero-texto">
+    <h1 class="hero-titulo">Receitas do Bruno</h1>
+    <p class="hero-frase">Cozinha caseira, passo a passo.</p>
+  </div>
+</header>
 
 <form [formGroup]="filtros" (ngSubmit)="pesquisar()" class="card card-body mb-4">
+  <h2 class="h3 mb-3">Encontrar receitas</h2>
   <div class="row g-2">
     <div class="col-md-4">
       <input
@@ -54,6 +67,8 @@
   <div class="alert alert-danger">{{ erro() }}</div>
 }
 
+<h2 class="h2 mb-3">Receitas</h2>
+
 <div class="row g-3">
   @for (r of receitas(); track r.id) {
     <div class="col-md-4">
@@ -69,7 +84,7 @@
           <div class="mb-2">
             <app-estrelas [media]="r.classificacaoMedia" [total]="r.totalVotos" />
           </div>
-          <span class="badge text-bg-secondary">{{ dificuldades[r.dificuldade] }}</span>
+          <span class="badge etiqueta">{{ dificuldades[r.dificuldade] }}</span>
           @if (!r.validada) {
             <span class="badge text-bg-warning ms-1">Por validar</span>
           }
